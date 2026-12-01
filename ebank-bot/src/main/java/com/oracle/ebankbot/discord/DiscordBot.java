@@ -20,8 +20,8 @@ public class DiscordBot {
     private void perform(MessageReceivedEvent event){
         if(event.getAuthor().isBot()) return;
         String query = event.getMessage().getContentRaw();
-        String conversationId = event.getChannel().getId();
-        String response = eBankAIAgent.chat(query,conversationId);
+        //String conversationId = event.getChannel().getId();
+        String response = eBankAIAgent.chat(query);
         //event.getChannel().sendMessage(response).queue();
 
         sendLongMessage( event, response);

@@ -5,7 +5,9 @@ import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
+import java.util.stream.Stream;
 
 
 @Service
@@ -24,7 +26,7 @@ public class EBankAIAgent {
     }
 
 
-    public String chat(String query, String conversationId) {
+    /*public String chat(String query, String conversationId) {
 
         return chatClient.prompt()
                 .user(query)
@@ -35,5 +37,28 @@ public class EBankAIAgent {
                 .call()
                 .content();
 
+    }
+
+     */
+    public String chat(String query) {
+        return chatClient.prompt()
+                .user(query)
+                .advisors(a -> a.param(
+                        ChatMemory.CONVERSATION_ID,
+                        "ebank-default"
+                ))
+                .call()
+                .content();
+    }
+
+    public Flux<String> chatStream(String query) {
+        return chatClient.prompt()
+                .user(query)
+                .advisors(a -> a.param(
+                        ChatMemory.CONVERSATION_ID,
+                        "ebank-default"
+                ))
+                .stream()
+                .content();
     }
 }
