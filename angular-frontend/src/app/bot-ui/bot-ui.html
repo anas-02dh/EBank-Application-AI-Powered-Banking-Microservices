@@ -1,8 +1,17 @@
 <div class="p-3">
   <div class="bod">
-    <input [(ngModel)]="query" type="text" class="form-control m-2" style="display: inline; width:80%">
+    <input
+      [(ngModel)]="query"
+      type="text"
+      class="form-control m-2"
+      style="display: inline; width:80%"
+      placeholder="Ask your agent..."
+    >
 
-    <button (click)="askAgent()" class="btn btn-primary" style="display: inline">
+    <button
+      (click)="askAgent()"
+      class="btn btn-primary"
+      style="display: inline">
       <i class="bi bi-search"></i>
     </button>
   </div>
@@ -14,11 +23,8 @@
   }
 
   <div class="card-body">
-    @if (response$ | async ; as botResponse) {
-      
-        <markdown [data]="botResponse.content"></markdown>
-
+    @if (response$ | async; as botResponse) {
+      <markdown [data]="botResponse"></markdown>
     }
-
   </div>
 </div>
